@@ -1,0 +1,2 @@
+# Dependencias de la aplicación (versión fijada y sin vulnerabilidades conocidas)
+requests==2.34.2

@@ -1,0 +1,2 @@
+# Dependencias de la aplicación
+requests==2.25.1

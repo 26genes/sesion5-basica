@@ -1,0 +1,28 @@
+# Pipeline de integración continua del taller (INCOMPLETO).
+# Complete los pasos marcados con TODO. Guíese por el ejemplo de la lista de compras.
+name: CI calidad
+
+on: [push, pull_request]
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Instalar Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: 1. Análisis estático (ruff)
+        run: ruff check .
+
+      # TODO 2: pruebas + cobertura >= 80 % (sin las pruebas de rendimiento)
+      # TODO 3: pruebas de rendimiento
+      # TODO 4: seguridad del código con bandit sobre gastos.py
+      # TODO 5: auditoría de dependencias con pip-audit
